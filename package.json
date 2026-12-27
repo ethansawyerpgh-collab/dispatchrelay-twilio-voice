@@ -1,0 +1,11 @@
+{
+  "name": "dispatchrelay-twilio-voice",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Twilio Voice AI Hackathon Track 1 — Zero-dependency real-time Twilio ConversationRelay emergency field-service receptionist, safety-first triage engine, live barge-in handler, and browser dispatch console.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/dispatchrelay.test.mjs"
+  },
+  "license": "MIT"
+}

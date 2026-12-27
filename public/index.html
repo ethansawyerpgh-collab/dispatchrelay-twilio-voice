@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DispatchRelay — Twilio ConversationRelay Emergency Voice AI &amp; Live Dispatch Console</title>
+  <meta name="description" content="Real-time Twilio ConversationRelay voice AI receptionist with deterministic life-safety triage, barge-in handling, DTMF escalation, and live field-service ticket dispatch.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="console.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Twilio Voice AI Hackathon &middot; Track 1: The Voice AI Agent</span>
+        <h1>DispatchRelay</h1>
+        <p class="lede">Real-Time Twilio <code>&lt;ConversationRelay&gt;</code> After-Hours Emergency Receptionist &amp; Safety-First Dispatch Command Center</p>
+      </div>
+      <div class="kpi-strip">
+        <div class="stat"><span>Mode</span><strong id="mode-badge">Live Simulator</strong></div>
+        <div class="stat"><span>Urgency</span><strong id="urgency-badge">STANDBY</strong></div>
+        <div class="stat"><span>Barge-Ins</span><strong id="interrupt-badge">0</strong></div>
+        <div class="stat"><span>Tickets</span><strong id="ticket-count">1</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid-main">
+    <!-- Left: Interactive ConversationRelay Call Simulator -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>1. Interactive Twilio ConversationRelay Call Simulator</h2>
+          <p class="muted">Tests the exact same triage engine, barge-in abort logic, DTMF routing, and JSON wire frames (`setup`, `prompt`, `dtmf`, `interrupt`, `text`, `end`) used by live Twilio phone calls.</p>
+        </div>
+        <button type="button" id="btn-reset-call" class="btn btn-ghost">New Call</button>
+      </div>
+
+      <div class="scenario-bar">
+        <button type="button" class="btn btn-danger" data-preset="I smell rotten eggs and natural gas near my basement furnace!">Test Gas Leak (LIFE_SAFETY)</button>
+        <button type="button" class="btn btn-amber" data-preset="My main basement pipe just burst and water is spraying everywhere!">Test Burst Pipe (P1)</button>
+        <button type="button" class="btn btn-sky" data-preset="My name is Alex Rivera at 742 Penn Ave Pittsburgh PA">Give Caller Address &amp; Book</button>
+        <button type="button" class="btn btn-ghost" id="btn-barge-in">Simulate Barge-In Interrupt</button>
+      </div>
+
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+
+      <form id="prompt-form" class="prompt-form">
+        <input id="prompt-input" type="text" placeholder="Speak or type what the caller says over the phone..." autocomplete="off">
+        <button type="submit" class="btn btn-primary">Send Voice Prompt</button>
+        <button type="button" id="btn-mic" class="btn btn-ghost" title="Use Browser Microphone (Web Speech API)">Mic</button>
+      </form>
+
+      <div class="dtmf-bar">
+        <span class="dtmf-label">Twilio DTMF Keypad:</span>
+        <button type="button" class="btn-dtmf" data-digit="1">1 &middot; Emergency</button>
+        <button type="button" class="btn-dtmf" data-digit="2">2 &middot; Ticket Status</button>
+        <button type="button" class="btn-dtmf" data-digit="0">0 &middot; Live Supervisor</button>
+      </div>
+    </section>
+
+    <!-- Right: Live Dispatch Ticket Board + Twilio Wire Protocol Inspector -->
+    <div class="right-col">
+      <section class="card">
+        <h2>2. Live Dispatched Field-Service Tickets</h2>
+        <p class="muted">Booked directly from voice calls and synced live via Server-Sent Events (`/api/events`).</p>
+        <div id="tickets-list" class="tickets-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Live Twilio ConversationRelay Wire Frames</h2>
+        <p class="muted">Exact TwiML &amp; WebSocket JSON payloads (`setup`, `prompt`, `interrupt`, `dtmf`, `text`, `end` + `handoffData`).</p>
+        <pre id="wire-log" class="wire-log"></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>DispatchRelay &middot; MIT Open Source &middot; Zero-dependency Node.js 22+ Twilio ConversationRelay server (`POST /twiml`, `WSS /ws`, `POST /handoff`) + `X-Twilio-Signature` HMAC-SHA1 validation</p>
+  </footer>
+</body>
+</html>
