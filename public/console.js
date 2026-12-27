@@ -49,6 +49,10 @@ class ConsoleApp {
   }
 
   async tryAttachLiveServer() {
+    if (window.location.hostname.endsWith("github.io") || window.location.protocol === "file:") {
+      this.byId("mode-badge").textContent = "Static Browser Simulator";
+      return;
+    }
     try {
       const r = await fetch("/api/state", { signal: AbortSignal.timeout(1500) });
       if (r.ok) {
@@ -140,7 +144,9 @@ class ConsoleApp {
   }
 
   render() {
-    this.byId("urgency-badge").textContent = this.session.urgency;
+    const urgEl = this.byId("urgency-badge");
+    urgEl.textContent = this.session.urgency;
+    urgEl.className = this.session.urgency === "LIFE_SAFETY" ? "urgency-life" : this.session.urgency === "P1" ? "urgency-p1" : this.session.urgency === "P2" ? "urgency-p2" : "";
     this.byId("interrupt-badge").textContent = String(this.session.interruptCount);
     this.byId("ticket-count").textContent = String(this.store.tickets.length);
 
@@ -156,7 +162,9 @@ class ConsoleApp {
       div.append(label, body);
       log.append(div);
     }
-    log.scrollTop = log.scrollHeight;
+    requestAnimationFrame(() => {
+      log.scrollTop = log.scrollHeight;
+    });
 
     this.renderTickets();
     this.byId("wire-log").textContent = this.wireFrames.join("\n\n");
@@ -168,7 +176,26 @@ class ConsoleApp {
     for (const t of this.store.tickets) {
       const div = document.createElement("div");
       div.className = `ticket${t.urgency === "P1" ? " is-p1" : ""}`;
-      div.innerHTML = `<div class="ticket-top"><strong>${t.ticketId} · ${t.trade} (${t.urgency})</strong><span class="pill${t.urgency === "P1" ? " pill-p1" : ""}">${t.status} · $${t.diagnosticFeeUsd}</span></div><div><strong>${t.callerName}</strong> · ${t.address}</div><div style="color:#94a3b8;margin-top:2px;">${t.slotLabel} — ${t.issueSummary}</div>`;
+
+      const top = document.createElement("div");
+      top.className = "ticket-top";
+      const idEl = document.createElement("strong");
+      idEl.textContent = `${t.ticketId} · ${t.trade} (${t.urgency})`;
+      const pill = document.createElement("span");
+      pill.className = `pill${t.urgency === "P1" ? " pill-p1" : ""}`;
+      pill.textContent = `${t.status} · $${t.diagnosticFeeUsd}`;
+      top.append(idEl, pill);
+
+      const who = document.createElement("div");
+      const nameEl = document.createElement("strong");
+      nameEl.textContent = t.callerName;
+      who.append(nameEl, document.createTextNode(` · ${t.address}`));
+
+      const detail = document.createElement("div");
+      detail.style.cssText = "color:#94a3b8;margin-top:2px;";
+      detail.textContent = `${t.slotLabel} — ${t.issueSummary}`;
+
+      div.append(top, who, detail);
       host.append(div);
     }
   }

@@ -31,7 +31,7 @@
       <div class="card-head">
         <div>
           <h2>1. Interactive Twilio ConversationRelay Call Simulator</h2>
-          <p class="muted">Tests the exact same triage engine, barge-in abort logic, DTMF routing, and JSON wire frames (`setup`, `prompt`, `dtmf`, `interrupt`, `text`, `end`) used by live Twilio phone calls.</p>
+          <p class="muted">Tests the exact same triage engine, barge-in abort logic, DTMF routing, and JSON wire frames (<code>setup</code>, <code>prompt</code>, <code>dtmf</code>, <code>interrupt</code>, <code>text</code>, <code>end</code>) used by live Twilio phone calls.</p>
         </div>
         <button type="button" id="btn-reset-call" class="btn btn-ghost">New Call</button>
       </div>
@@ -39,7 +39,7 @@
       <div class="scenario-bar">
         <button type="button" class="btn btn-danger" data-preset="I smell rotten eggs and natural gas near my basement furnace!">Test Gas Leak (LIFE_SAFETY)</button>
         <button type="button" class="btn btn-amber" data-preset="My main basement pipe just burst and water is spraying everywhere!">Test Burst Pipe (P1)</button>
-        <button type="button" class="btn btn-sky" data-preset="My name is Alex Rivera at 742 Penn Ave Pittsburgh PA">Give Caller Address &amp; Book</button>
+        <button type="button" class="btn btn-sky" data-preset="My name is Alex Rivera at 742 Penn Ave, Pittsburgh, PA">Give Caller Address &amp; Book</button>
         <button type="button" class="btn btn-ghost" id="btn-barge-in">Simulate Barge-In Interrupt</button>
       </div>
 
@@ -63,20 +63,20 @@
     <div class="right-col">
       <section class="card">
         <h2>2. Live Dispatched Field-Service Tickets</h2>
-        <p class="muted">Booked directly from voice calls and synced live via Server-Sent Events (`/api/events`).</p>
+        <p class="muted">Booked directly from voice calls and synced live via Server-Sent Events (<code>/api/events</code>).</p>
         <div id="tickets-list" class="tickets-list"></div>
       </section>
 
       <section class="card">
         <h2>3. Live Twilio ConversationRelay Wire Frames</h2>
-        <p class="muted">Exact TwiML &amp; WebSocket JSON payloads (`setup`, `prompt`, `interrupt`, `dtmf`, `text`, `end` + `handoffData`).</p>
+        <p class="muted">Exact TwiML &amp; WebSocket JSON payloads (<code>setup</code>, <code>prompt</code>, <code>interrupt</code>, <code>dtmf</code>, <code>text</code>, <code>end</code> + <code>handoffData</code>).</p>
         <pre id="wire-log" class="wire-log"></pre>
       </section>
     </div>
   </main>
 
   <footer class="container footer">
-    <p>DispatchRelay &middot; MIT Open Source &middot; Zero-dependency Node.js 22+ Twilio ConversationRelay server (`POST /twiml`, `WSS /ws`, `POST /handoff`) + `X-Twilio-Signature` HMAC-SHA1 validation</p>
+    <p>DispatchRelay &middot; MIT Open Source &middot; Zero-dependency Node.js 22+ Twilio ConversationRelay server (<code>POST /twiml</code>, <code>WSS /ws</code>, <code>POST /handoff</code>) + <code>X-Twilio-Signature</code> HMAC-SHA1 validation</p>
   </footer>
 </body>
 </html>

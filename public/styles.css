@@ -28,16 +28,18 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-
 .stat span { display: block; font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
 .stat strong { font-size: 15px; font-variant-numeric: tabular-nums; }
 
-.grid-main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; padding: 20px 0 32px; }
-.right-col { display: flex; flex-direction: column; gap: 16px; }
+.grid-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; padding: 20px 0 32px; }
+.right-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; min-width: 0; overflow: hidden; }
 .card h2 { margin: 0 0 6px; font-size: 17px; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.card-head > div { min-width: 0; }
 .muted { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+.muted code, .footer code { color: #cbd5e1; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
 
 .scenario-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.btn, .btn-dtmf { border-radius: 7px; padding: 7px 12px; font: 600 12.5px system-ui, sans-serif; cursor: pointer; border: 1px solid transparent; }
+.btn, .btn-dtmf { border-radius: 7px; padding: 7px 12px; font: 600 12.5px system-ui, sans-serif; cursor: pointer; border: 1px solid transparent; white-space: nowrap; flex-shrink: 0; }
 .btn-primary { background: var(--twilio); color: #ffffff; }
 .btn-danger { background: #991b1b; color: #fecaca; border-color: #ef4444; }
 .btn-amber { background: #78350f; color: #fde68a; border-color: var(--amber); }
@@ -46,8 +48,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-
 .btn-dtmf { background: #0b0f17; color: #cbd5e1; border-color: var(--border); font-size: 12px; }
 .btn-dtmf:hover { border-color: var(--sky); }
 
-.transcript { background: #090d14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.msg { padding: 9px 12px; border-radius: 8px; font-size: 13.5px; max-width: 90%; }
+.transcript { background: #090d14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; height: 340px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.msg { padding: 9px 12px; border-radius: 8px; font-size: 13.5px; max-width: 92%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
 .msg-caller { align-self: flex-end; background: #1e3a5f; border: 1px solid #38bdf8; }
 .msg-agent { align-self: flex-start; background: #1b2434; border: 1px solid #334155; }
 .msg-sys { align-self: center; background: rgba(245, 158, 11, 0.14); border: 1px solid var(--amber); color: #fde68a; font-size: 12px; }
@@ -66,7 +68,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-
 .pill { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
 .pill-p1 { background: rgba(242, 47, 70, 0.22); color: #fda4af; }
 
-.wire-log { background: #090d14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: #7dd3fc; max-height: 245px; overflow: auto; margin: 0; white-space: pre-wrap; }
+.wire-log { background: #090d14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: #7dd3fc; max-height: 245px; overflow-y: auto; overflow-x: hidden; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.urgency-life { color: #fda4af; }
+.urgency-p1 { color: #fcd34d; }
+.urgency-p2 { color: #7dd3fc; }
 .footer { padding: 0 18px 28px; font-size: 12px; color: var(--muted); text-align: center; }
 
 @media (max-width: 960px) {
