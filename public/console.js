@@ -1,6 +1,6 @@
 // DispatchRelay Browser Command Console & Interactive ConversationRelay Wire Simulator
 // Works identically both on the live Node/Twilio server AND as a static preview on GitHub Pages!
-import { DispatchStore, processDtmfDigit, processVoiceTurn } from "../src/triage-engine.js";
+import { DispatchStore, processDtmfDigit, processVoiceTurn } from "../src/triage-engine.js?v=2";
 
 class ConsoleApp {
   constructor() {

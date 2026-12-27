@@ -251,9 +251,9 @@ export function processVoiceTurn(session, userText, store) {
 
   // Capture name & address and book ticket
   if (!session.bookedTicketId) {
-    const addrMatch = clean.match(/\d{2,5}\s+[A-Za-z0-9.\s]+(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|blvd|ct|way|pkwy)?/i);
+    const addrMatch = clean.match(/\d{2,5}\s+[A-Za-z0-9.,\s-]+/);
     const nameMatch = clean.match(/(?:my name is|i'm|i am|this is)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
-    const address = addrMatch ? addrMatch[0].trim() : clean;
+    const address = addrMatch ? addrMatch[0].replace(/[.,;\s]+$/, "").trim() : clean;
     const callerName = nameMatch ? nameMatch[1].trim() : (session.callerName || "Verified Caller");
     const slot = session.recommendedSlot || SERVICE_SLOTS[0];
 
